@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Charlotte et Claire — Tapissières Décораtrices à Nîmes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --ivory:#faf8f4;
+  --taupe:#6b5d52;
+  --gold:#b8965a;
+  --text:#1e1713;
+  --dark:#2c2420;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Lato',sans-serif;color:var(--text);background:var(--ivory);overflow-x:hidden}
+h1,h2,h3,h4{font-family:'Cormorant Garamond',serif}
+
+/* ── NAV ── */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:1.75rem 5rem;transition:padding .4s,background .4s,box-shadow .4s}
+nav.scrolled{background:rgba(250,248,244,.96);backdrop-filter:blur(10px);padding:1rem 5rem;box-shadow:0 1px 0 rgba(107,93,82,.12)}
+.nav-logo{font-family:'Cormorant Garamond',serif;font-size:1.35rem;font-weight:400;letter-spacing:.06em;color:var(--ivory);text-decoration:none;transition:color .3s}
+nav.scrolled .nav-logo{color:var(--text)}
+.nav-links{list-style:none;display:flex;gap:2.5rem}
+.nav-links a{font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:rgba(250,248,244,.8);text-decoration:none;transition:color .3s}
+.nav-links a:hover,.nav-links a:focus{color:var(--gold)}
+nav.scrolled .nav-links a{color:var(--taupe)}
+nav.scrolled .nav-links a:hover{color:var(--gold)}
+
+/* ── HERO ── */
+.hero{height:100vh;min-height:680px;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=1920&q=80') center 40%/cover no-repeat;will-change:transform}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(145deg,rgba(44,36,32,.65) 0%,rgba(107,93,82,.35) 100%)}
+.hero-content{position:relative;text-align:center;color:var(--ivory);max-width:800px;padding:0 2rem}
+.hero-eyebrow{font-size:.65rem;letter-spacing:.32em;text-transform:uppercase;color:var(--gold);margin-bottom:1.6rem;opacity:0;animation:fadeUp .9s ease forwards .3s}
+.hero h1{font-size:clamp(2.6rem,5.5vw,4.4rem);font-weight:300;line-height:1.15;margin-bottom:1.4rem;opacity:0;animation:fadeUp .9s ease forwards .65s}
+.hero h1 em{font-style:italic}
+.hero-sub{font-size:.8rem;letter-spacing:.12em;color:rgba(250,248,244,.68);margin-bottom:3rem;opacity:0;animation:fadeUp .9s ease forwards 1s}
+.hero-ctas{display:flex;gap:1.25rem;justify-content:center;flex-wrap:wrap;opacity:0;animation:fadeUp .9s ease forwards 1.35s}
+.btn-gold{padding:.9rem 2.6rem;background:var(--gold);color:var(--ivory);font-family:'Lato',sans-serif;font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;text-decoration:none;border:none;cursor:pointer;transition:background .3s,transform .2s;display:inline-block}
+.btn-gold:hover{background:#9e7b40;transform:translateY(-2px)}
+.btn-ghost{padding:.9rem 2.6rem;background:transparent;color:var(--ivory);font-family:'Lato',sans-serif;font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;text-decoration:none;border:1px solid rgba(250,248,244,.45);cursor:pointer;transition:border-color .3s,background .3s,transform .2s;display:inline-block}
+.btn-ghost:hover{border-color:var(--ivory);background:rgba(250,248,244,.08);transform:translateY(-2px)}
+.hero-scroll{position:absolute;bottom:2.5rem;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:.6rem;opacity:0;animation:fadeIn 1s ease forwards 2.2s}
+.hero-scroll span{font-size:.58rem;letter-spacing:.22em;text-transform:uppercase;color:rgba(250,248,244,.45)}
+.scroll-bar{width:1px;height:48px;background:linear-gradient(to bottom,rgba(250,248,244,.45),transparent);animation:scrollPulse 2s ease-in-out infinite}
+
+/* ── SHARED ── */
+section{padding:8rem 5rem}
+.section-eyebrow{font-size:.62rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin-bottom:1rem;display:block}
+.section-title{font-size:clamp(2rem,3.2vw,3rem);font-weight:400;line-height:1.22;color:var(--text);margin-bottom:1.4rem}
+.section-title em{font-style:italic}
+.rule{width:38px;height:1px;background:var(--gold);margin:1.4rem 0}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .75s ease,transform .75s ease}
+.reveal.up{opacity:1;transform:translateY(0)}
+
+/* ── ATELIER ── */
+.atelier{background:var(--ivory)}
+.atelier-grid{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:7rem;align-items:center}
+.atelier-text p{font-size:.97rem;line-height:1.88;color:#5a4e47;margin-bottom:1.6rem}
+.badges{display:flex;gap:1rem;flex-wrap:wrap;margin-top:2.2rem}
+.badge{padding:.55rem 1.2rem;border:1px solid var(--taupe);color:var(--taupe);font-size:.65rem;letter-spacing:.14em;text-transform:uppercase}
+.atelier-img-wrap{position:relative;padding-right:1.75rem;padding-bottom:1.75rem}
+.atelier-img-wrap::after{content:'';position:absolute;bottom:0;right:0;width:78%;height:78%;border:1px solid var(--gold);pointer-events:none}
+.atelier-img{overflow:hidden;aspect-ratio:4/5}
+.atelier-img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .65s ease}
+.atelier-img-wrap:hover .atelier-img img{transform:scale(1.04)}
+
+/* ── PRESTATIONS ── */
+.prestations{background:#fff;padding-left:0;padding-right:0}
+.presta-header{max-width:1180px;margin:0 auto 4.5rem;padding:0 5rem;text-align:center}
+.presta-header .rule{margin:1.4rem auto}
+.presta-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:3px;background:#e8e2dc}
+.presta-card{position:relative;overflow:hidden;aspect-ratio:16/10;cursor:default}
+.presta-card img{width:100%;height:100%;object-fit:cover;display:block;filter:brightness(.82);transition:transform .65s ease,filter .65s ease}
+.presta-card:hover img{transform:scale(1.06);filter:brightness(.65)}
+.presta-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(30,23,19,.85) 0%,transparent 55%);display:flex;flex-direction:column;justify-content:flex-end;padding:2.5rem}
+.presta-num{font-size:.58rem;letter-spacing:.28em;color:var(--gold);text-transform:uppercase;margin-bottom:.5rem}
+.presta-overlay h3{font-size:1.9rem;font-weight:400;color:var(--ivory);margin-bottom:.5rem}
+.presta-overlay p{font-size:.78rem;color:rgba(250,248,244,.68);line-height:1.65;max-width:290px;opacity:0;transform:translateY(8px);transition:opacity .4s,transform .4s}
+.presta-card:hover .presta-overlay p{opacity:1;transform:translateY(0)}
+
+/* ── GALLERY ── */
+.gallery{background:var(--ivory)}
+.gallery-inner{max-width:1280px;margin:0 auto}
+.gallery-header{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:4rem;flex-wrap:wrap;gap:2rem}
+.gallery-quote{font-size:.88rem;color:#5a4e47;line-height:1.78;max-width:300px;font-style:italic}
+.masonry{columns:3;column-gap:1.25rem}
+.g-item{break-inside:avoid;margin-bottom:1.25rem;position:relative;overflow:hidden;cursor:pointer}
+.g-item img{width:100%;display:block;filter:brightness(.93);transition:transform .6s ease,filter .6s ease}
+.g-item:hover img{transform:scale(1.05);filter:brightness(.68)}
+.g-caption{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(44,36,32,0);transition:background .4s}
+.g-item:hover .g-caption{background:rgba(44,36,32,.3)}
+.g-caption span{font-family:'Cormorant Garamond',serif;font-size:1.05rem;font-style:italic;color:var(--ivory);opacity:0;transform:translateY(6px);transition:opacity .4s,transform .4s}
+.g-item:hover .g-caption span{opacity:1;transform:translateY(0)}
+.gallery-cta{text-align:center;margin-top:3.5rem}
+.btn-arrow{display:inline-flex;align-items:center;gap:1rem;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--taupe);text-decoration:none;border-bottom:1px solid var(--gold);padding-bottom:.3rem;transition:color .3s,gap .3s}
+.btn-arrow:hover{color:var(--gold);gap:1.6rem}
+
+/* ── ÉDITEURS ── */
+.editeurs{background:var(--dark);padding:7rem 5rem}
+.editeurs-inner{max-width:920px;margin:0 auto;text-align:center}
+.editeurs .section-eyebrow{color:rgba(184,150,90,.65)}
+.editeurs .section-title{color:var(--ivory)}
+.editeurs .rule{margin:1.4rem auto}
+.editeurs-desc{font-size:.88rem;line-height:1.85;color:rgba(250,248,244,.5);max-width:560px;margin:0 auto 4rem;font-style:italic}
+.editeurs-grid{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid rgba(184,150,90,.18)}
+.editeur{padding:1.7rem 1rem;border-right:1px solid rgba(184,150,90,.18);border-bottom:1px solid rgba(184,150,90,.18);font-family:'Cormorant Garamond',serif;font-size:1.05rem;color:rgba(250,248,244,.58);letter-spacing:.04em;transition:color .3s,background .3s;cursor:default}
+.editeur:nth-child(3n){border-right:none}
+.editeur:nth-last-child(-n+3){border-bottom:none}
+.editeur:hover{color:var(--gold);background:rgba(184,150,90,.06)}
+
+/* ── DEVIS ── */
+.devis{background:var(--ivory);text-align:center}
+.devis-inner{max-width:700px;margin:0 auto}
+.devis-inner p{font-size:1rem;line-height:1.88;color:#5a4e47;margin:2rem 0 3rem}
+.fabric-tags{display:flex;justify-content:center;gap:2rem;flex-wrap:wrap;margin-bottom:3.5rem}
+.ftag{font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--taupe);display:flex;align-items:center;gap:.5rem}
+.ftag::before{content:'';display:block;width:5px;height:5px;background:var(--gold);border-radius:50%}
+.btn-dark{padding:1.15rem 4rem;background:var(--taupe);color:var(--ivory);font-family:'Lato',sans-serif;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;border:none;cursor:pointer;display:inline-block;transition:background .3s,transform .2s}
+.btn-dark:hover{background:var(--dark);transform:translateY(-2px)}
+
+/* ── CONTACT ── */
+.contact{background:#fff}
+.contact-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:6rem}
+.contact-info .rule{margin-bottom:2.5rem}
+.c-details{display:flex;flex-direction:column;gap:1.8rem;margin-bottom:3rem}
+.c-row{display:flex;gap:1rem;align-items:flex-start}
+.c-icon{width:34px;height:34px;border:1px solid var(--gold);color:var(--gold);display:flex;align-items:center;justify-content:center;font-size:.85rem;flex-shrink:0}
+.c-label{font-size:.62rem;letter-spacing:.15em;text-transform:uppercase;color:var(--taupe);margin-bottom:.25rem}
+.c-val{font-size:.92rem;color:var(--text);line-height:1.5}
+.map-placeholder{background:#ede8e3;height:190px;display:flex;align-items:center;justify-content:center;border:1px solid #d4ccc5;font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--taupe)}
+.contact-form{display:flex;flex-direction:column;gap:1.4rem}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.fg{display:flex;flex-direction:column;gap:.45rem}
+.fg label{font-size:.62rem;letter-spacing:.15em;text-transform:uppercase;color:var(--taupe)}
+.fg input,.fg select,.fg textarea{padding:.8rem 1rem;background:var(--ivory);border:1px solid #d4ccc5;font-family:'Lato',sans-serif;font-size:.88rem;color:var(--text);outline:none;transition:border-color .3s;-webkit-appearance:none;appearance:none}
+.fg input:focus,.fg select:focus,.fg textarea:focus{border-color:var(--taupe)}
+.fg textarea{resize:vertical;min-height:120px}
+.btn-submit{padding:1.05rem;background:var(--taupe);color:var(--ivory);font-family:'Lato',sans-serif;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;border:none;cursor:pointer;transition:background .3s}
+.btn-submit:hover{background:var(--dark)}
+
+/* ── FOOTER ── */
+footer{background:var(--dark);padding:3.5rem 5rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:2rem}
+.f-brand{display:flex;flex-direction:column;gap:.35rem}
+.f-name{font-family:'Cormorant Garamond',serif;font-size:1.35rem;font-weight:400;color:var(--ivory)}
+.f-tag{font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(250,248,244,.3)}
+.f-socials{display:flex;gap:1.5rem}
+.f-socials a{font-size:.62rem;letter-spacing:.15em;text-transform:uppercase;color:rgba(250,248,244,.4);text-decoration:none;transition:color .3s}
+.f-socials a:hover{color:var(--gold)}
+.f-copy{font-size:.6rem;color:rgba(250,248,244,.22);letter-spacing:.05em}
+
+/* ── KEYFRAMES ── */
+@keyframes fadeUp{to{opacity:1;transform:translateY(0)}}
+@keyframes fadeIn{to{opacity:1}}
+@keyframes scrollPulse{0%,100%{opacity:.4}50%{opacity:.9}}
+
+/* ── RESPONSIVE ── */
+@media(max-width:1024px){
+  nav,nav.scrolled{padding-left:3rem;padding-right:3rem}
+  section{padding:6rem 3rem}
+  .editeurs{padding:6rem 3rem}
+  .atelier-grid{grid-template-columns:1fr;gap:3.5rem}
+  .atelier-img-wrap{order:-1;max-width:500px}
+  .masonry{columns:2}
+  .contact-inner{grid-template-columns:1fr;gap:4rem}
+  footer{padding:3rem}
+}
+@media(max-width:768px){
+  nav,nav.scrolled{padding-left:1.5rem;padding-right:1.5rem}
+  section{padding:5rem 1.5rem}
+  .editeurs{padding:5rem 1.5rem}
+  .nav-links{display:none}
+  .presta-grid{grid-template-columns:1fr}
+  .masonry{columns:1}
+  .gallery-header{flex-direction:column;align-items:flex-start}
+  .editeurs-grid{grid-template-columns:repeat(2,1fr)}
+  .editeur:nth-child(3n){border-right:1px solid rgba(184,150,90,.18)}
+  .editeur:nth-child(2n){border-right:none}
+  footer{padding:2.5rem 1.5rem;flex-direction:column;align-items:flex-start}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#" class="nav-logo">Charlotte et Claire</a>
+  <ul class="nav-links">
+    <li><a href="#atelier">L'Atelier</a></li>
+    <li><a href="#prestations">Prestations</a></li>
+    <li><a href="#realisations">Réalisations</a></li>
+    <li><a href="#editeurs">Éditeurs</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="hero-bg" id="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">Tapissières · Décораtrices · Nîmes</p>
+    <h1>Redonnez <em>vie</em> à vos meubles.<br>Sur mesure, à Nîmes.</h1>
+    <p class="hero-sub">Réfection &nbsp;·&nbsp; Confection &nbsp;·&nbsp; Décoration intérieure</p>
+    <div class="hero-ctas">
+      <a href="#realisations" class="btn-gold">Voir nos réalisations</a>
+      <a href="#contact" class="btn-ghost">Demander un devis</a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <div class="scroll-bar"></div>
+    <span>Découvrir</span>
+  </div>
+</section>
+
+<!-- L'ATELIER -->
+<section class="atelier" id="atelier">
+  <div class="atelier-grid">
+    <div class="atelier-text">
+      <div class="reveal">
+        <span class="section-eyebrow">Notre histoire</span>
+        <h2 class="section-title">Un atelier au cœur<br>de <em>Nîmes</em></h2>
+        <div class="rule"></div>
+        <p>Charlotte et Claire sont tapissières décораtrices installées à Nîmes. Leur atelier, au 26 rue de l'Agau, est un espace de création où chaque pièce est traitée avec le soin d'une artisane passionnée.</p>
+        <p>De la restauration complète d'un fauteuil de style à la confection de rideaux sur mesure, elles maîtrisent l'ensemble des métiers de la tapisserie d'ameublement et de la décoration intérieure — du mobilier de style au contemporain.</p>
+        <div class="badges">
+          <span class="badge">Devis gratuit sous 48h</span>
+          <span class="badge">Déplacements en région</span>
+          <span class="badge">Tarifs compétitifs</span>
+        </div>
+      </div>
+    </div>
+    <div class="atelier-img-wrap reveal">
+      <div class="atelier-img">
+        <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=800&q=80" alt="Atelier Charlotte et Claire — tapisserie à Nîmes" loading="lazy">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRESTATIONS -->
+<section class="prestations" id="prestations">
+  <div class="presta-header reveal">
+    <span class="section-eyebrow">Savoir-faire</span>
+    <h2 class="section-title">Nos <em>Prestations</em></h2>
+    <div class="rule"></div>
+  </div>
+  <div class="presta-grid">
+    <div class="presta-card">
+      <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=960&q=80" alt="Réfection de mobilier" loading="lazy">
+      <div class="presta-overlay">
+        <span class="presta-num">01</span>
+        <h3>Réfection de mobilier</h3>
+        <p>Canapés, fauteuils, chaises, banquettes — du mobilier de style au contemporain, restauration complète carcasse incluse.</p>
+      </div>
+    </div>
+    <div class="presta-card">
+      <img src="https://images.unsplash.com/photo-1540518614846-7eded433c457?auto=format&fit=crop&w=960&q=80" alt="Rideaux et voilages sur mesure" loading="lazy">
+      <div class="presta-overlay">
+        <span class="presta-num">02</span>
+        <h3>Rideaux &amp; Voilages</h3>
+        <p>Confection sur mesure, finitions soignées. Toutes dimensions, tous styles — de l'épuré au plus orné.</p>
+      </div>
+    </div>
+    <div class="presta-card">
+      <img src="https://images.unsplash.com/photo-1558769132-cb1aea458c5e?auto=format&fit=crop&w=960&q=80" alt="Décors et coussins sur mesure" loading="lazy">
+      <div class="presta-overlay">
+        <span class="presta-num">03</span>
+        <h3>Décors sur mesure</h3>
+        <p>Coussins, housses, tentures murales — chaque création est unique, chaque tissu est choisi pour vous.</p>
+      </div>
+    </div>
+    <div class="presta-card">
+      <img src="https://images.unsplash.com/photo-1549488344-1f9b8d2bd1f3?auto=format&fit=crop&w=960&q=80" alt="Espace professionnel hôtels restaurants" loading="lazy">
+      <div class="presta-overlay">
+        <span class="presta-num">04</span>
+        <h3>Espace Pro</h3>
+        <p>Hôtels, restaurants, architectes d'intérieur — projets sur mesure, interlocuteur dédié, devis détaillé.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RÉALISATIONS -->
+<section class="gallery" id="realisations">
+  <div class="gallery-inner">
+    <div class="gallery-header">
+      <div class="reveal">
+        <span class="section-eyebrow">Portfolio</span>
+        <h2 class="section-title">Nos <em>Réalisations</em></h2>
+        <div class="rule"></div>
+      </div>
+      <p class="gallery-quote reveal">"Chaque pièce est unique.<br>Chaque tissu est choisi.<br>Chaque finition est pensée."</p>
+    </div>
+    <div class="masonry">
+      <div class="g-item reveal">
+        <img src="https://images.unsplash.com/photo-1583847268964-b28dc8f51f92?auto=format&fit=crop&w=600&h=780&q=80" alt="Réalisation Charlotte et Claire" loading="lazy">
+        <div class="g-caption"><span>Velours Pierre Frey</span></div>
+      </div>
+      <div class="g-item reveal">
+        <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=600&h=400&q=80" alt="Réalisation Charlotte et Claire" loading="lazy">
+        <div class="g-caption"><span>Salon contemporain</span></div>
+      </div>
+      <div class="g-item reveal">
+        <img src="https://images.unsplash.com/photo-1617806118233-18e1de247200?auto=format&fit=crop&w=600&h=600&q=80" alt="Réalisation Charlotte et Claire" loading="lazy">
+        <div class="g-caption"><span>Finition laiton doré</span></div>
+      </div>
+      <div class="g-item reveal">
+        <img src="https://images.unsplash.com/photo-1506439773649-6e0eb8cfb237?auto=format&fit=crop&w=600&h=700&q=80" alt="Réalisation Charlotte et Claire" loading="lazy">
+        <div class="g-caption"><span>Cabriolet Louis XVI</span></div>
+      </div>
+      <div class="g-item reveal">
+        <img src="https://images.unsplash.com/photo-1567016432779-094069958ea5?auto=format&fit=crop&w=600&h=450&q=80" alt="Réalisation Charlotte et Claire" loading="lazy">
+        <div class="g-caption"><span>Lin naturel Thévenon</span></div>
+      </div>
+      <div class="g-item reveal">
+        <img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=600&h=600&q=80" alt="Réalisation Charlotte et Claire" loading="lazy">
+        <div class="g-caption"><span>Tenture murale sur mesure</span></div>
+      </div>
+      <div class="g-item reveal">
+        <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=600&h=800&q=80" alt="Réalisation Charlotte et Claire" loading="lazy">
+        <div class="g-caption"><span>Rideaux Casali</span></div>
+      </div>
+      <div class="g-item reveal">
+        <img src="https://images.unsplash.com/photo-1493815793585-d94ccbc86df8?auto=format&fit=crop&w=600&h=420&q=80" alt="Réalisation Charlotte et Claire" loading="lazy">
+        <div class="g-caption"><span>Fauteuil Voltaire restauré</span></div>
+      </div>
+      <div class="g-item reveal">
+        <img src="https://images.unsplash.com/photo-1484101403633-562f891dc89a?auto=format&fit=crop&w=600&h=560&q=80" alt="Réalisation Charlotte et Claire" loading="lazy">
+        <div class="g-caption"><span>Coussin Samuel &amp; Sons</span></div>
+      </div>
+    </div>
+    <div class="gallery-cta reveal">
+      <a href="#contact" class="btn-arrow">Voir toutes nos réalisations &rarr;</a>
+    </div>
+  </div>
+</section>
+
+<!-- ÉDITEURS -->
+<section class="editeurs" id="editeurs">
+  <div class="editeurs-inner">
+    <span class="section-eyebrow reveal">Partenaires</span>
+    <h2 class="section-title reveal">Nos <em>Éditeurs de tissu</em></h2>
+    <div class="rule reveal" style="margin:1.4rem auto"></div>
+    <p class="editeurs-desc reveal">Nous travaillons avec les plus grandes maisons d'édition pour vous offrir un choix de tissus d'exception.</p>
+    <div class="editeurs-grid reveal">
+      <div class="editeur">Maison Thévenon</div>
+      <div class="editeur">Pierre Frey</div>
+      <div class="editeur">Casali Tissus</div>
+      <div class="editeur">Jabanstoetz</div>
+      <div class="editeur">Piel SA</div>
+      <div class="editeur">Samuel &amp; Sons</div>
+      <div class="editeur">Houles</div>
+      <div class="editeur">Passementeries IDF</div>
+      <div class="editeur">Vano</div>
+    </div>
+  </div>
+</section>
+
+<!-- DEVIS -->
+<section class="devis" id="devis">
+  <div class="devis-inner">
+    <span class="section-eyebrow reveal">Tarifs &amp; Devis</span>
+    <h2 class="section-title reveal" style="margin-top:.8rem">Un devis <em>gratuit</em><br>sous 48 heures</h2>
+    <div class="rule reveal" style="margin:1.4rem auto"></div>
+    <p class="reveal">De la recouverture simple à la restauration complète de carcasse — nous établissons un devis précis, gratuit et personnalisé sous 48h, en atelier ou sur place en région.</p>
+    <div class="fabric-tags reveal">
+      <span class="ftag">Aquaclean</span>
+      <span class="ftag">Anti-griffes</span>
+      <span class="ftag">Tissu d'extérieur</span>
+      <span class="ftag">Collections grandes maisons</span>
+    </div>
+    <a href="#contact" class="btn-dark reveal">Demander un devis gratuit</a>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="contact-inner">
+    <div class="contact-info reveal">
+      <span class="section-eyebrow">Nous trouver</span>
+      <h2 class="section-title">Venez à <em>l'atelier</em></h2>
+      <div class="rule"></div>
+      <div class="c-details">
+        <div class="c-row">
+          <div class="c-icon">⌖</div>
+          <div>
+            <div class="c-label">Adresse</div>
+            <div class="c-val">26 rue de l'Agau<br>30000 Nîmes</div>
+          </div>
+        </div>
+        <div class="c-row">
+          <div class="c-icon">✆</div>
+          <div>
+            <div class="c-label">Téléphone</div>
+            <div class="c-val"><a href="tel:0984080431" style="color:inherit;text-decoration:none">09 84 08 04 31</a></div>
+          </div>
+        </div>
+        <div class="c-row">
+          <div class="c-icon">@</div>
+          <div>
+            <div class="c-label">Email</div>
+            <div class="c-val"><a href="mailto:charlotteetclaire@gmail.com" style="color:inherit;text-decoration:none">charlotteetclaire@gmail.com</a></div>
+          </div>
+        </div>
+      </div>
+      <div class="map-placeholder">Carte — 26 rue de l'Agau, Nîmes</div>
+    </div>
+    <div class="reveal">
+      <span class="section-eyebrow">Nous écrire</span>
+      <h2 class="section-title" style="margin-bottom:2.2rem">Demandez un <em>devis</em></h2>
+      <form class="contact-form" onsubmit="return false">
+        <div class="form-row">
+          <div class="fg">
+            <label for="f-name">Nom</label>
+            <input type="text" id="f-name" placeholder="Votre nom">
+          </div>
+          <div class="fg">
+            <label for="f-email">Email</label>
+            <input type="email" id="f-email" placeholder="votre@email.com">
+          </div>
+        </div>
+        <div class="fg">
+          <label for="f-phone">Téléphone</label>
+          <input type="tel" id="f-phone" placeholder="06 XX XX XX XX">
+        </div>
+        <div class="fg">
+          <label for="f-service">Type de prestation</label>
+          <select id="f-service">
+            <option value="">Choisir une prestation</option>
+            <option>Réfection de mobilier</option>
+            <option>Rideaux &amp; Voilages</option>
+            <option>Décors sur mesure</option>
+            <option>Espace Pro</option>
+            <option>Autre</option>
+          </select>
+        </div>
+        <div class="fg">
+          <label for="f-msg">Message</label>
+          <textarea id="f-msg" placeholder="Décrivez votre projet…"></textarea>
+        </div>
+        <button type="submit" class="btn-submit">Envoyer ma demande</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="f-brand">
+    <span class="f-name">Charlotte et Claire</span>
+    <span class="f-tag">Tapissières Décораtrices · Nîmes</span>
+  </div>
+  <div class="f-socials">
+    <a href="https://www.instagram.com/charlotteetclaire" target="_blank" rel="noopener">Instagram</a>
+    <a href="#" target="_blank" rel="noopener">Facebook</a>
+    <a href="#" target="_blank" rel="noopener">Houzz</a>
+  </div>
+  <span class="f-copy">© 2026 Charlotte et Claire. Tous droits réservés.</span>
+</footer>
+
+<script>
+// Nav scroll
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 80);
+}, {passive: true});
+
+// Hero parallax
+const heroBg = document.getElementById('hero-bg');
+const heroEl = document.getElementById('hero');
+window.addEventListener('scroll', () => {
+  if (window.scrollY < heroEl.offsetHeight) {
+    heroBg.style.transform = `translateY(${window.scrollY * 0.38}px)`;
+  }
+}, {passive: true});
+
+// Scroll reveal
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('up'); });
+}, {threshold: 0.1, rootMargin: '0px 0px -40px 0px'});
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
